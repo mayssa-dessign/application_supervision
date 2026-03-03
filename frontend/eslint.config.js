@@ -1,3 +1,14 @@
+/* شرطي الكود 👮
+
+ESLint يراقب:
+
+أخطاء syntax
+
+متغيرات مش مستعملة
+
+مشاكل في React
+
+يعطيك warning في VS Code.*/
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'
