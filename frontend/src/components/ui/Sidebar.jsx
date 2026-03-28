@@ -1,8 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { Home, BarChart3, ClipboardList, Activity, AlertTriangle, Bot, Settings } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
+import { Home, BarChart3, ClipboardList, Activity, AlertTriangle, Bot, Settings, Users, FileText } from 'lucide-react';
 
 const Sidebar = () => {
-  const menuItems = [
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+
+  const sharedMenuItems = [
     { path: '/dashboard', icon: Home, label: 'Dashboard' },
     { path: '/markets', icon: BarChart3, label: 'Marchés' },
     { path: '/orders', icon: ClipboardList, label: 'Commandes' },
@@ -10,6 +14,30 @@ const Sidebar = () => {
     { path: '/alerts', icon: AlertTriangle, label: 'Alertes' },
     { path: '/ai', icon: Bot, label: 'Assistant IA' },
   ];
+
+  const adminMenuItems = [
+    { path: '/users', icon: Users, label: 'Utilisateurs', adminOnly: true },
+    { path: '/logs', icon: FileText, label: 'Logs Avancés', adminOnly: true },
+  ];
+
+  const renderNavLinks = (items) => {
+    return items.map((item) => (
+      <NavLink
+        key={item.path}
+        to={item.path}
+        className={({ isActive }) =>
+          `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
+            isActive
+              ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/20'
+              : 'text-gray-300 hover:bg-white/10 hover:text-white hover:shadow-md'
+          }`
+        }
+      >
+        <item.icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
+        <span className="font-medium">{item.label}</span>
+      </NavLink>
+    ));
+  };
 
   return (
     <aside className="w-64 bg-white/5 backdrop-blur-xl border-r border-white/20 shadow-2xl h-full flex flex-col">
@@ -30,31 +58,37 @@ const Sidebar = () => {
 
       {/* Navigation */}
       <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-        {menuItems.map((item) => (
-          <NavLink
-            key={item.path}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                isActive
-                  ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/20'
-                  : 'text-gray-300 hover:bg-white/10 hover:text-white hover:shadow-md'
-              }`
-            }
-          >
-            <item.icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-            <span className="font-medium">{item.label}</span>
-          </NavLink>
-        ))}
+        {/* Opérateur & Admin */}
+        <div className="mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Général</div>
+        {renderNavLinks(sharedMenuItems)}
+
+        {/* Admin Only */}
+        {isAdmin && (
+          <>
+            <div className="mt-6 mb-2 text-xs font-semibold text-gray-500 uppercase tracking-wider">Administration</div>
+            {renderNavLinks(adminMenuItems)}
+          </>
+        )}
       </nav>
 
       {/* Footer */}
-      <div className="p-4 border-t border-white/10">
-        <button className="flex items-center gap-3 px-4 py-3 w-full rounded-xl text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300">
-          <Settings className="w-5 h-5" />
-          <span className="font-medium">Paramètres</span>
-        </button>
-      </div>
+      {isAdmin && (
+        <div className="p-4 border-t border-white/10">
+          <NavLink
+            to="/settings"
+            className={({ isActive }) =>
+              `flex items-center gap-3 px-4 py-3 w-full rounded-xl transition-all duration-300 ${
+                isActive
+                  ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white shadow-lg shadow-cyan-500/20'
+                  : 'text-gray-300 hover:bg-white/10 hover:text-white transition-all duration-300'
+              }`
+            }
+          >
+            <Settings className="w-5 h-5" />
+            <span className="font-medium">Paramètres</span>
+          </NavLink>
+        </div>
+      )}
 
     </aside>
   );

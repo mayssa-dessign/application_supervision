@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { AlertTriangle, Wifi, Eye, EyeOff, Loader2, Lock, Mail, Shield } from 'lucide-react';
+import { AlertTriangle, Wifi, Eye, EyeOff, Loader2, Lock, Mail, Shield, Info } from 'lucide-react';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -10,6 +10,7 @@ const Login = () => {
   const [step, setStep] = useState('login');
   const [show, setShow] = useState(false);
   const [err, setErr] = useState('');
+  const [info, setInfo] = useState(''); // Pour afficher le message "Email envoyé"
   const [load, setLoad] = useState(false);
   const canvasRef = useRef(null);
   const { login, verifyTwoFactor } = useAuth();
@@ -46,11 +47,31 @@ const Login = () => {
   }, []);
 
   const submit = async (e) => {
-    e.preventDefault(); setErr(''); setLoad(true);
-    const res = step==='login' ? await login(email,pass) : await verifyTwoFactor(email,code);
-    if(res?.requiresTwoFactor){ setStep('2fa'); setLoad(false); return; }
-    if(res?.success){ setTimeout(()=>navigate('/dashboard'),800); return; }
-    setErr(res?.error||'Erreur'); if(step==='2fa') setCode(''); setLoad(false);
+    e.preventDefault(); 
+    setErr(''); 
+    setInfo('');
+    setLoad(true);
+    
+    if (step === 'login') {
+      const res = await login(email, pass);
+      if (res?.requiresTwoFactor) {
+        setStep('2fa');
+        setInfo('Un code OTP à 6 chiffres a été envoyé à votre adresse email.');
+        // Uniquement pour le développement/Mock : afficher une alerte avec le code
+        setTimeout(() => alert(`[MOCK EMAIL SERVER] Votre code est : ${res.simulatedOtp}\n\nCe message est affiché car l'API Backend n'est pas encore connectée.`), 500);
+        setLoad(false);
+        return;
+      }
+      if (res?.success) { setTimeout(()=>navigate('/dashboard'), 800); return; }
+      setErr(res?.error || 'Erreur d\'identification');
+      setLoad(false);
+    } else {
+      const res = await verifyTwoFactor(email, code);
+      if (res?.success) { setTimeout(()=>navigate('/dashboard'), 800); return; }
+      setErr(res?.error || 'Erreur de code'); 
+      setCode(''); 
+      setLoad(false);
+    }
   };
 
   return (
@@ -64,9 +85,11 @@ const Login = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/30 via-slate-900/60 to-cyan-900/30"/>
       </div>
       <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none z-10"/>
+      
       {/* Card */}
       <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
         <div className="w-full max-w-md bg-white/10 backdrop-blur-xl rounded-3xl p-8 shadow-2xl border border-white/20 hover:scale-[1.01] transition-all duration-500">
+          
           {/* Logo */}
           <div className="text-center mb-8">
             <div className="relative w-20 h-20 mx-auto mb-6">
@@ -79,11 +102,28 @@ const Login = () => {
             <p className="text-gray-300 text-sm mt-2">Supervision des Opérations</p>
           </div>
 
-          {step==='2fa' && <div className="mb-4 flex items-center justify-center gap-2 text-cyan-400 text-xs"><Shield className="w-4 h-4"/> Authentification 2FA</div>}
-          {err && <div className="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-xl flex items-center gap-3 text-red-300 text-sm"><AlertTriangle className="w-5 h-5"/> {err}</div>}
+          {step === '2fa' && (
+            <div className="mb-4 flex flex-col items-center justify-center gap-2">
+              <div className="flex items-center gap-2 text-cyan-400 font-semibold mb-2">
+                <Shield className="w-5 h-5"/> Authentification 2FA
+              </div>
+              {info && (
+                <div className="p-3 bg-blue-500/20 border border-blue-500/50 rounded-lg flex items-start gap-2 text-blue-200 text-xs text-center leading-relaxed">
+                  <Info className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                  {info}
+                </div>
+              )}
+            </div>
+          )}
+          
+          {err && (
+            <div className="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-xl flex items-center gap-3 text-red-300 text-sm">
+              <AlertTriangle className="w-5 h-5"/> {err}
+            </div>
+          )}
 
           <form onSubmit={submit} className="space-y-5">
-            {step==='login' ? (
+            {step === 'login' ? (
               <>
                 <div className="relative">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"/>
@@ -98,10 +138,12 @@ const Login = () => {
               </>
             ) : (
               <>
-                <input type="text" inputMode="numeric" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,'').slice(0,6))} placeholder="000000" autoFocus className="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-4 text-white text-center tracking-[1em] text-xl font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500" required/>
-                <div className="flex gap-2">
-                  <button type="submit" disabled={load||code.length!==6} className="flex-1 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl font-semibold flex items-center justify-center gap-2">{load?<><Loader2 className="w-5 h-5 animate-spin"/> Vérification...</>:'Vérifier'}</button>
-                  <button type="button" onClick={()=>{setStep('login'); setCode(''); setErr('');}} disabled={load} className="px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/20 text-gray-300 rounded-xl">← Retour</button>
+                <div className="space-y-4">
+                  <input type="text" inputMode="numeric" maxLength={6} value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,'').slice(0,6))} placeholder="000000" autoFocus className="w-full bg-white/5 border border-white/20 rounded-xl px-4 py-4 text-white text-center tracking-[1em] text-xl font-mono focus:outline-none focus:ring-2 focus:ring-cyan-500 shadow-inner" required/>
+                  <div className="flex gap-2">
+                    <button type="submit" disabled={load||code.length!==6} className="flex-1 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl font-semibold flex items-center justify-center gap-2">{load?<><Loader2 className="w-5 h-5 animate-spin"/> Vérification...</>:'Valider le code'}</button>
+                    <button type="button" onClick={()=>{setStep('login'); setCode(''); setErr(''); setInfo('');}} disabled={load} className="px-4 py-3 bg-white/5 hover:bg-white/10 border border-white/20 text-gray-300 rounded-xl">←</button>
+                  </div>
                 </div>
               </>
             )}
