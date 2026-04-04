@@ -3,24 +3,56 @@ package com.telecom.service_commandes.repository;
 import com.telecom.service_commandes.model.Commande;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
+import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.data.mongodb.repository.Query;
 
 @Repository
 public interface CommandeRepository extends MongoRepository<Commande, String> {
 
+    // ==================== PAR MARCHÉ ====================
     @Query("{ 'request.market' : ?0 }")
     List<Commande> findByMarche(String marche);
 
+    @Query(value = "{ 'request.market' : ?0 }", count = true)
+    long countByMarche(String marche);
+    // ==================== PAR STATUT ====================
     @Query("{ 'result.status' : ?0 }")
     List<Commande> findByStatut(String statut);
 
     @Query(value = "{ 'result.status' : ?0 }", count = true)
     long countByStatut(String statut);
 
-    @Query(value = "{ 'request.market' : ?0 }", count = true)
-    long countByMarche(String marche);
-
+    // ==================== PAR MARCHÉ ET STATUT ====================
     @Query(value = "{ 'request.market' : ?0, 'result.status' : ?1 }", count = true)
     long countByMarcheAndStatut(String marche, String statut);
+
+    @Query("{ 'request.market' : ?0, 'result.status' : ?1 }")
+    List<Commande> findByMarcheAndStatut(String marche, String statut);
+
+    // ==================== PAR ACTION ====================
+    @Query("{ 'request.actionCode' : ?0 }")
+    List<Commande> findByActionCode(String actionCode);
+
+    @Query(value = "{ 'request.actionCode' : ?0 }", count = true)
+    long countByActionCode(String actionCode);
+
+    // ==================== PAR MARCHÉ ET ACTION ====================
+    @Query("{ 'request.market' : ?0, 'request.actionCode' : ?1 }")
+    List<Commande> findByMarcheAndAction(String marche, String actionCode);
+
+    // ==================== PAR DATE ====================
+    List<Commande> findByExecutionDateBetween(
+        LocalDateTime start, LocalDateTime end);
+
+    // ==================== PAR MICROSERVICE ====================
+    @Query("{ 'process.microservice' : ?0 }")
+    List<Commande> findByMicroservice(String microservice);
+
+    @Query(value = "{ 'process.microservice' : ?0 }", count = true)
+    long countByMicroservice(String microservice);
+
+    // ==================== PAR DURÉE ====================
+    @Query("{ 'timing.durationMs' : { $gt : ?0 } }")
+    List<Commande> findByDurationGreaterThan(Long durationMs);
 }
