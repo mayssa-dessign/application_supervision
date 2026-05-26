@@ -30,10 +30,10 @@ public class CommandeService {
 
     private void registerGauge(String market, String status) {
         Gauge.builder("commandes.stats", repo, r -> r.countByMarcheAndStatut(market, status))
-             .tag("marche", market)
-             .tag("status", status)
-             .description("Statistiques des commandes par marché et statut")
-             .register(meterRegistry);
+                .tag("marche", market)
+                .tag("status", status)
+                .description("Statistiques des commandes par marché et statut")
+                .register(meterRegistry);
     }
 
     // ==================== STATS GÉNÉRALES ====================
@@ -54,12 +54,11 @@ public class CommandeService {
         long total = succes + echecs;
         double taux = total > 0 ? (double) succes / total * 100 : 0;
         return Map.of(
-            "marche", marche,
-            "succes", succes,
-            "echecs", echecs,
-            "total", total,
-            "tauxSucces", Math.round(taux) + "%"
-        );
+                "marche", marche,
+                "succes", succes,
+                "echecs", echecs,
+                "total", total,
+                "tauxSucces", Math.round(taux) + "%");
     }
 
     // ==================== PAR ACTION ====================
@@ -69,9 +68,13 @@ public class CommandeService {
 
     public Map<String, Object> getStatsByAction(String actionCode) {
         long total = repo.countByActionCode(actionCode);
-        long succes = repo.findByMarcheAndStatut("GSM", "Passed").size() +
-                      repo.findByMarcheAndStatut("ADSL", "Passed").size();
-        return Map.of("actionCode", actionCode, "total", total);
+        long succes = repo.countByActionCodeAndStatut(actionCode, "Passed");
+        long echecs = total - succes;
+        return Map.of(
+                "actionCode", actionCode,
+                "total", total,
+                "succes", succes,
+                "echecs", echecs);
     }
 
     // ==================== PAR DATE ====================
@@ -86,7 +89,12 @@ public class CommandeService {
 
     public Map<String, Object> getStatsByMicroservice(String microservice) {
         long total = repo.countByMicroservice(microservice);
-        return Map.of("microservice", microservice, "total", total);
+        long succes = repo.countByMicroserviceAndStatut(microservice, "Passed");
+        return Map.of(
+                "microservice", microservice,
+                "total", total,
+                "succes", succes,
+                "echecs", total - succes);
     }
 
     // ==================== PAR DURÉE ====================
@@ -101,5 +109,45 @@ public class CommandeService {
 
     public List<Commande> getAllCommandes() {
         return repo.findAll();
+    }
+
+    // ==================== SNAPSHOT POUR RCA IA ====================
+    public List<Map<String, Object>> getSnapshot() {
+        List<Commande> all = repo.findAll();
+        Map<String, Map<String, long[]>> statsMap = new HashMap<>();
+
+        for (Commande c : all) {
+            String m = c.getRequest() != null ? c.getRequest().getMarket() : c.getMarket();
+            String a = c.getRequest() != null ? c.getRequest().getActionCode() : c.getActionCode();
+            String s = c.getResult() != null ? c.getResult().getStatus() : c.getStatus();
+
+            if (m == null || a == null)
+                continue;
+
+            statsMap.putIfAbsent(m, new HashMap<>());
+            statsMap.get(m).putIfAbsent(a, new long[2]);
+
+            statsMap.get(m).get(a)[0]++; // Total
+            if ("Failed".equalsIgnoreCase(s)) {
+                statsMap.get(m).get(a)[1]++; // Failed
+            }
+        }
+
+        List<Map<String, Object>> results = new ArrayList<>();
+        for (String m : statsMap.keySet()) {
+            for (String a : statsMap.get(m).keySet()) {
+                long total = statsMap.get(m).get(a)[0];
+                long echecs = statsMap.get(m).get(a)[1];
+                double taux = total > 0 ? ((double) echecs / total) * 100 : 0;
+
+                results.add(Map.of(
+                        "marche", m,
+                        "action", a,
+                        "total", total,
+                        "echecs", echecs,
+                        "tauxEchecPourcent", Math.round(taux * 10.0) / 10.0));
+            }
+        }
+        return results;
     }
 }

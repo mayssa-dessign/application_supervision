@@ -1,0 +1,91 @@
+[{
+  "_id": {
+    "$oid": "69dfbec5d1aeb2527e230e15"
+  },
+  "username": "mayssa",
+  "password": "$2a$10$RPzVtC5eszqDwCMpO8tFVetpPiKEoEhZ9YgJX3g8pRTCZkaAIqx2S",
+  "email": "mayssa@telecom.tn",
+  "status": "ACTIVE",
+  "department": "Supervision Sys",
+  "roles": [
+    "ROLE_USER"
+  ],
+  "resetToken": "66d47b66-8dca-40cb-bfc3-77e41c50a17f",
+  "_class": "com.telecom.service_auth.model.User"
+},
+{
+  "_id": {
+    "$oid": "69dfebaa752fa1200f21f81d"
+  },
+  "username": "wajd",
+  "password": "$2a$10$4Z.PtVozdIiF61tDpw4NcOw6IhnlCuvV48eBqFPMCinLyP0csqIXu",
+  "email": "wajd@telecom.tn",
+  "status": "ACTIVE",
+  "department": "Marché GSM",
+  "roles": [
+    "ROLE_USER"
+  ],
+  "_class": "com.telecom.service_auth.model.User"
+},
+{
+  "_id": {
+    "$oid": "69e1193a3d194c2828382787"
+  },
+  "username": "may",
+  "password": "$2a$10$06eUUGA/5mb64exCOK5Bl.gteW4IrAT8OENzv4LPeVnxil75XY8sq",
+  "email": "may@telecom.tn",
+  "status": "ACTIVE",
+  "department": "Marché GSM",
+  "roles": [
+    "ROLE_USER"
+  ],
+  "_class": "com.telecom.service_auth.model.User"
+},
+{
+  "_id": {
+    "$oid": "69e11c9441349b6d572682ef"
+  },
+  "username": "test",
+  "password": "$2a$10$Q8o0o.7yqxtDrvUxCuh3Gu04ZFGWMFD3kAA4Sna1zgx2/lND5CSX.",
+  "email": "test@telecom.tn",
+  "status": "ACTIVE",
+  "department": "Marché GSM",
+  "roles": [
+    "ROLE_USER"
+  ],
+  "resetToken": "c5143fea-4d32-4b6f-a822-4192cc3e32a6",
+  "_class": "com.telecom.service_auth.model.User"
+},
+{
+  "_id": {
+    "$oid": "69f74bc145a826597a78133c"
+  },
+  "username": "khouloud",
+  "password": "$2a$10$66mrjBjEzbi6kbws02uSoOdA2PgMa.iJ1dqjZstmOqKAmHbHBMr76",
+  "email": "khouloud@telecom.tn",
+  "status": "ACTIVE",
+  "department": "Marché GSM",
+  "roles": [
+    "ROLE_USER"
+  ],
+  "resetToken": "ac2defe0-948b-45a1-b086-7e6b42958aab",
+  "_class": "com.telecom.service_auth.model.User"
+},
+{
+  "_id": {
+    "$oid": "69fded7844b0a9453fba10b5"
+  },
+  "username": "admin",
+  "password": "$2a$10$K79BjwmwovfFbQCEPtYyCuK3REjt/zdek9HZFyvPAZ4gHIeR/20Aa",
+  "email": "admin@telecom.tn",
+  "fullName": "Administrateur Global",
+  "status": "ACTIVE",
+  "department": "Supervision NOC",
+  "lastLogin": {
+    "$date": "2026-05-08T14:04:40.029Z"
+  },
+  "roles": [
+    "ROLE_ADMIN"
+  ],
+  "_class": "com.telecom.service_auth.model.User"
+}]

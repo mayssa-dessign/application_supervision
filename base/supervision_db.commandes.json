@@ -1,0 +1,528 @@
+[{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811bfc"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T09:45:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-220148108",
+    "market": "GSM",
+    "actionCode": "Activation_Ligne",
+    "msisdn": "21698765432",
+    "imsi": "52853628001"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_ACTIVATION_LIGNE",
+    "microservice": "service-commandes",
+    "topic": "prov.gsm.activation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T09:45:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T09:45:00.120Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T09:45:01.500Z"
+    },
+    "durationMs": 1380
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Ligne GSM activée avec succès"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811bfd"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T09:50:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-56",
+    "market": "GSM",
+    "actionCode": "Suspension_Ligne",
+    "msisdn": "21622334455",
+    "imsi": "52853628002"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_SUSPENSION_LIGNE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.suspension"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T09:50:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T09:50:00.200Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T09:52:00.200Z"
+    },
+    "durationMs": 120000
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Timeout lors de l'exécution"
+  },
+  "error": {
+    "errorCode": "ERR_TIMEOUT",
+    "errorMessage": "java.net.SocketTimeoutException: Read timed out"
+  },
+  "retry": {
+    "retryCount": 3,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811bfe"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T10:00:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-63",
+    "market": "ADSL",
+    "actionCode": "Creation_Contrat",
+    "msisdn": "21671234567",
+    "imsi": "52853628003"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_CREATION_CONTRAT",
+    "microservice": "service-commandes",
+    "topic": "prov.adsl.creation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T10:00:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T10:00:00.300Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T10:00:02.100Z"
+    },
+    "durationMs": 1800
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Contrat ADSL créé avec succès — CONTR0039686157"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811bff"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T10:15:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-54",
+    "market": "GSM",
+    "actionCode": "Changement_Offre",
+    "msisdn": "21655443322",
+    "imsi": "52853628004"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_CHANGEMENT_OFFRE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.changeOffer"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T10:15:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T10:15:00.100Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T10:15:01.200Z"
+    },
+    "durationMs": 1100
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Conflit lors du changement d'offre"
+  },
+  "error": {
+    "errorCode": "ERR_CONFLIT_SERVICE",
+    "errorMessage": "Error while trying to commit the transaction: Le service Service Offre Edawa5 ne peut pas être actif avec le service Rattachement Master."
+  },
+  "retry": {
+    "retryCount": 4,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c00"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T10:30:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-71",
+    "market": "ADSL",
+    "actionCode": "Resiliation",
+    "msisdn": "21698112233",
+    "imsi": "52853628005"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_RESILIATION",
+    "microservice": "service-commandes",
+    "topic": "prov.adsl.resiliation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T10:30:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T10:30:00.150Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T10:30:01.800Z"
+    },
+    "durationMs": 1650
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Résiliation ADSL effectuée avec succès"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c01"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T10:45:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-11",
+    "market": "GSM",
+    "actionCode": "Reactivation_Ligne",
+    "msisdn": "21677889900",
+    "imsi": "52853628006"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_REACTIVATION",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.reactivation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T10:45:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T10:45:00.200Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T10:45:00.800Z"
+    },
+    "durationMs": 600
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Erreur applicative critique"
+  },
+  "error": {
+    "errorCode": "ERR_NPE",
+    "errorMessage": "NullPointerException at com.billcom.activateslave.service.impl.CheckServiceImp.loopThroughActions:272 | requestId=REQ-11"
+  },
+  "retry": {
+    "retryCount": 2,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c02"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T11:00:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-82",
+    "market": "GSM",
+    "actionCode": "Changement_Offre",
+    "msisdn": "21699887766",
+    "imsi": "52853628007"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_CHANGEMENT_OFFRE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.changeOffer"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T11:00:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T11:00:00.180Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T11:00:02.300Z"
+    },
+    "durationMs": 2120
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Offre modifiée avec succès vers Zen Plus"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c03"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T11:15:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-9",
+    "market": "ADSL",
+    "actionCode": "Creation_Contrat",
+    "msisdn": "21612345678",
+    "imsi": "52853628008"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_CREATION_CONTRAT",
+    "microservice": "service-commandes",
+    "topic": "prov.adsl.creation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T11:15:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T11:15:00.100Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T11:15:00.500Z"
+    },
+    "durationMs": 400
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Service inaccessible"
+  },
+  "error": {
+    "errorCode": "ERR_CONNECTION",
+    "errorMessage": "java.net.ConnectException: Connection refused: no further information"
+  },
+  "retry": {
+    "retryCount": 4,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c04"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T11:30:00.000Z"
+  },
+  "request": {
+    "requestId": "USSD-120",
+    "market": "GSM",
+    "actionCode": "Activation_Service",
+    "msisdn": "21633221100",
+    "imsi": "52853628009"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_ACTIVATION_SERVICE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.activateService"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T11:30:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T11:30:00.250Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T11:30:00.900Z"
+    },
+    "durationMs": 650
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Service déjà dans l'état demandé"
+  },
+  "error": {
+    "errorCode": "ERR_DOUBLON",
+    "errorMessage": "Error while executing 'CONTRACT_SERVICES.WRITE': Le service SMSTR a déjà le statut demandé Actif."
+  },
+  "retry": {
+    "retryCount": 7,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c05"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T12:00:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-96",
+    "market": "ADSL",
+    "actionCode": "Activation_Ligne",
+    "msisdn": "21644556677",
+    "imsi": "52853628010"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_ACTIVATION_LIGNE",
+    "microservice": "service-commandes",
+    "topic": "prov.adsl.activation"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T12:00:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T12:00:00.200Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T12:00:02.800Z"
+    },
+    "durationMs": 2600
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Ligne ADSL activée avec succès"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c06"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T12:15:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-128447114",
+    "market": "GSM",
+    "actionCode": "Suspension_Ligne",
+    "msisdn": "21688776655",
+    "imsi": "52853628011"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_SUSPENSION_LIGNE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.suspension"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T12:15:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T12:15:00.100Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T12:15:00.600Z"
+    },
+    "durationMs": 500
+  },
+  "result": {
+    "status": "Failed",
+    "message": "Endpoint SOAP introuvable"
+  },
+  "error": {
+    "errorCode": "ERR_404",
+    "errorMessage": "404 Not Found: SOAP endpoint unreachable or invalid URL."
+  },
+  "retry": {
+    "retryCount": 3,
+    "isRetry": true
+  }
+},
+{
+  "_id": {
+    "$oid": "69f90a82d0b3790dbf811c07"
+  },
+  "executionDate": {
+    "$date": "2026-04-08T13:00:00.000Z"
+  },
+  "request": {
+    "requestId": "REQ-128447333",
+    "market": "GSM",
+    "actionCode": "Suspension_Ligne",
+    "msisdn": "21611223344",
+    "imsi": "52853628012"
+  },
+  "process": {
+    "processName": "CMD_PROCESS_SUSPENSION_LIGNE",
+    "microservice": "service-commandes",
+    "topic": "prov.bscs.suspension"
+  },
+  "timing": {
+    "receivedAt": {
+      "$date": "2026-04-08T13:00:00.000Z"
+    },
+    "startedAt": {
+      "$date": "2026-04-08T13:00:00.150Z"
+    },
+    "finishedAt": {
+      "$date": "2026-04-08T13:00:01.900Z"
+    },
+    "durationMs": 1750
+  },
+  "result": {
+    "status": "Passed",
+    "message": "Suspension GSM effectuée avec succès"
+  },
+  "error": {
+    "errorCode": null,
+    "errorMessage": null
+  },
+  "retry": {
+    "retryCount": 0,
+    "isRetry": false
+  }
+}]

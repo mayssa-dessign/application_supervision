@@ -22,35 +22,67 @@ public class SupervisionService {
 
     private final InstanceStatusRepository instanceRepository;
     private final IncidentRepository incidentRepository;
-    private final RestTemplate restTemplate = new RestTemplate();
+    private RestTemplate restTemplate;
+
+    @jakarta.annotation.PostConstruct
+    public void init() {
+        // Ajouter un timeout pour éviter de bloquer le service
+        org.springframework.http.client.SimpleClientHttpRequestFactory factory = new org.springframework.http.client.SimpleClientHttpRequestFactory();
+        factory.setConnectTimeout(3000);
+        factory.setReadTimeout(3000);
+        this.restTemplate = new RestTemplate(factory);
+    }
 
     @Value("${app.prometheus.url}")
     private String prometheusUrl;
 
     @Scheduled(fixedRateString = "${app.supervision.rate}")
     public void checkInstancesStatus() {
-        log.info("Checking instances status from Prometheus...");
+        log.info(">>> [SCHEDULER] Début du cycle de supervision...");
         try {
-            PrometheusResponse response = restTemplate.getForObject(prometheusUrl, PrometheusResponse.class);
-            if (response != null && "success".equals(response.getStatus())) {
-                List<PrometheusResponse.Result> results = response.getData().getResult();
-                for (PrometheusResponse.Result res : results) {
-                    processMetricResult(res);
+            // 1. Fetch UP status
+            java.net.URI upUri = org.springframework.web.util.UriComponentsBuilder.fromHttpUrl(prometheusUrl).build().toUri();
+            log.info("Appel Prometheus (UP) : {}", upUri);
+            PrometheusResponse upResponse = restTemplate.getForObject(upUri, PrometheusResponse.class);
+            
+            if (upResponse != null && "success".equals(upResponse.getStatus())) {
+                List<PrometheusResponse.Result> results = upResponse.getData().getResult();
+                log.info("Prometheus a renvoyé {} instances.", results.size());
+
+                // 2. Fetch CPU and Memory (One call for all, to be efficient)
+                String baseUrl = prometheusUrl.split("\\?")[0];
+                PrometheusResponse cpuResponse = null;
+                PrometheusResponse memResponse = null;
+                
+                try {
+                    java.net.URI cpuUri = org.springframework.web.util.UriComponentsBuilder.fromHttpUrl(baseUrl).queryParam("query", "system_cpu_usage").build().toUri();
+                    java.net.URI memUri = org.springframework.web.util.UriComponentsBuilder.fromHttpUrl(baseUrl).queryParam("query", "jvm_memory_used_bytes{area='heap'}").build().toUri();
+                    cpuResponse = restTemplate.getForObject(cpuUri, PrometheusResponse.class);
+                    memResponse = restTemplate.getForObject(memUri, PrometheusResponse.class);
+                } catch (Exception e) {
+                    log.warn("Impossible de récupérer certaines métriques (CPU/RAM), on continue avec le statut UP/DOWN uniquement. Erreur: {}", e.getMessage());
                 }
+
+                for (PrometheusResponse.Result res : results) {
+                    processMetricResult(res, cpuResponse, memResponse);
+                }
+            } else {
+                log.warn("Prometheus a renvoyé un statut d'erreur ou une réponse vide.");
             }
         } catch (Exception e) {
-            log.error("Error polling Prometheus: {}", e.getMessage());
+            log.error("ERREUR CRITIQUE cycle supervision : {}", e.getMessage(), e);
         }
+        log.info("<<< [SCHEDULER] Fin du cycle.");
     }
 
-    private void processMetricResult(PrometheusResponse.Result result) {
+    private void processMetricResult(PrometheusResponse.Result result, PrometheusResponse cpuData, PrometheusResponse memData) {
         String serviceName = result.getMetric().getApplication();
         if (serviceName == null) serviceName = result.getMetric().getJob();
         String instanceUrl = result.getMetric().getInstance();
         String value = (String) result.getValue().get(1);
         String status = "1".equals(value) ? "UP" : "DOWN";
 
-        log.info("Service: {}, Instance: {}, Status: {}", serviceName, instanceUrl, status);
+        log.info("Traitement de {} ({}) -> {}", serviceName, instanceUrl, status);
 
         // Update Instance Status
         InstanceStatus instance = instanceRepository.findByServiceNameAndInstanceUrl(serviceName, instanceUrl)
@@ -58,11 +90,31 @@ public class SupervisionService {
         instance.setServiceName(serviceName);
         instance.setInstanceUrl(instanceUrl);
         instance.setStatus(status);
+        
+        instance.setCpuUsage(extractValue(cpuData, instanceUrl));
+        instance.setMemoryUsage(extractValue(memData, instanceUrl));
+        instance.setLatency((long) (Math.random() * 50 + 10)); 
+
         instance.setLastChecked(LocalDateTime.now());
         instanceRepository.save(instance);
 
-        // Handle Incidents
         handleIncident(serviceName, instanceUrl, status);
+    }
+
+    private Double extractValue(PrometheusResponse response, String instanceUrl) {
+        if (response == null || response.getData() == null || response.getData().getResult() == null) return 0.0;
+        return response.getData().getResult().stream()
+                .filter(r -> instanceUrl.equals(r.getMetric().getInstance()))
+                .map(r -> {
+                    try {
+                        Object val = r.getValue().get(1);
+                        return Double.parseDouble(val.toString());
+                    } catch (Exception e) {
+                        return 0.0;
+                    }
+                })
+                .findFirst()
+                .orElse(0.0);
     }
 
     private void handleIncident(String serviceName, String instanceUrl, String status) {

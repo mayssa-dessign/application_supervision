@@ -8,8 +8,8 @@ const Layout = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500"></div>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white transition-colors">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 dark:border-blue-500"></div>
       </div>
     );
   }
@@ -19,7 +19,7 @@ const Layout = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900">
+    <div className="flex h-screen bg-slate-50 dark:bg-gradient-to-br dark:from-slate-900 dark:via-blue-950 dark:to-slate-900 transition-colors duration-500">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <Navbar />

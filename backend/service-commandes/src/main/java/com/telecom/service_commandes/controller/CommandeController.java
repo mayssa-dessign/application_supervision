@@ -3,8 +3,10 @@ package com.telecom.service_commandes.controller;
 import com.telecom.service_commandes.model.Commande;
 import com.telecom.service_commandes.service.CommandeService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.time.LocalDateTime;
 import java.util.*;
 
 @RestController
@@ -14,7 +16,7 @@ public class CommandeController {
     @Autowired
     private CommandeService service;
 
-    // ==================== ENDPOINTS ORIGINAUX ====================
+    // ==================== STATS GÉNÉRALES ====================
 
     @GetMapping("/api/commandes/stats")
     public ResponseEntity<?> getStats() {
@@ -26,9 +28,58 @@ public class CommandeController {
         return ResponseEntity.ok(service.getStatsByMarche(marche));
     }
 
+    // ==================== PAR MARCHÉ ====================
+
     @GetMapping("/api/commandes/marche/{marche}")
     public ResponseEntity<List<Commande>> getByMarche(@PathVariable String marche) {
         return ResponseEntity.ok(service.getByMarche(marche));
+    }
+
+    // ==================== PAR ACTION ====================
+
+    @GetMapping("/api/commandes/action/{actionCode}")
+    public ResponseEntity<List<Commande>> getByAction(@PathVariable String actionCode) {
+        return ResponseEntity.ok(service.getByActionCode(actionCode));
+    }
+
+    @GetMapping("/api/commandes/action/{actionCode}/stats")
+    public ResponseEntity<?> getStatsByAction(@PathVariable String actionCode) {
+        return ResponseEntity.ok(service.getStatsByAction(actionCode));
+    }
+
+    // ==================== PAR MICROSERVICE ====================
+
+    @GetMapping("/api/commandes/microservice/{microservice}")
+    public ResponseEntity<List<Commande>> getByMicroservice(@PathVariable String microservice) {
+        return ResponseEntity.ok(service.getByMicroservice(microservice));
+    }
+
+    @GetMapping("/api/commandes/microservice/{microservice}/stats")
+    public ResponseEntity<?> getStatsByMicroservice(@PathVariable String microservice) {
+        return ResponseEntity.ok(service.getStatsByMicroservice(microservice));
+    }
+
+    // ==================== PAR DATE ====================
+
+    @GetMapping("/api/commandes/date")
+    public ResponseEntity<List<Commande>> getByDateRange(
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime start,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime end) {
+        return ResponseEntity.ok(service.getByDateRange(start, end));
+    }
+
+    // ==================== PAR DURÉE ====================
+
+    @GetMapping("/api/commandes/slow/{durationMs}")
+    public ResponseEntity<List<Commande>> getSlowCommandes(@PathVariable Long durationMs) {
+        return ResponseEntity.ok(service.getSlowCommandes(durationMs));
+    }
+
+    // ==================== CRUD ====================
+
+    @GetMapping("/api/commandes")
+    public ResponseEntity<List<Commande>> getAllCommandes() {
+        return ResponseEntity.ok(service.getAllCommandes());
     }
 
     @PostMapping("/api/commandes")
@@ -36,9 +87,10 @@ public class CommandeController {
         return ResponseEntity.ok(service.createCommande(commande));
     }
 
-    @GetMapping("/api/commandes")
-    public ResponseEntity<List<Commande>> getAllCommandes() {
-        return ResponseEntity.ok(service.getAllCommandes());
+    // ==================== SNAPSHOT POUR RCA IA ====================
+    @GetMapping("/api/commandes/snapshot")
+    public ResponseEntity<List<Map<String, Object>>> getSnapshot() {
+        return ResponseEntity.ok(service.getSnapshot());
     }
 
     // ==================== ENDPOINTS GRAFANA ====================
@@ -78,7 +130,7 @@ public class CommandeController {
                 if ("stats_par_marche".equals(targetName)) {
                     Map<String, Object> serie = new HashMap<>();
                     serie.put("target", "stats_par_marche");
-                    serie.put("datapoints", buildDatapoints(service.getStatsByMarche("default")));
+                    serie.put("datapoints", buildDatapoints(service.getStatsByMarche("GSM")));
                     result.add(serie);
                 }
             }

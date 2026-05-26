@@ -14,6 +14,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/supervision")
 @RequiredArgsConstructor
+@org.springframework.web.bind.annotation.CrossOrigin("*")
 public class SupervisionController {
 
     private final InstanceStatusRepository instanceRepository;

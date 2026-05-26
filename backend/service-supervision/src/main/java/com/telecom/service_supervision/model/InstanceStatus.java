@@ -17,5 +17,8 @@ public class InstanceStatus {
     private String serviceName;
     private String instanceUrl;
     private String status; // UP or DOWN
+    private Double cpuUsage;
+    private Double memoryUsage;
+    private Long latency;
     private LocalDateTime lastChecked;
 }

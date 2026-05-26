@@ -1,0 +1,11 @@
+[{
+  "_id": {
+    "$oid": "69e29eea7234aae3cd33f2d5"
+  },
+  "name": "Micro-service DOWN",
+  "type": "SERVICE_DOWN",
+  "threshold": 1,
+  "unit": "instance",
+  "enabled": true,
+  "_class": "com.telecom.service_alertes.model.AlertRule"
+}]

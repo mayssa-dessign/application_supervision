@@ -1,69 +1,73 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import authService from '../services/authService';
+import { tokenUtils } from '../utils/token';
 
 const AuthContext = createContext();
 
-// Mock database users
-const USERS = [
-  { email: 'admin@telecom.com', password: 'admin123', name: 'Admin', role: 'admin', twoFactor: true },
-  { email: 'user@telecom.com', password: 'user123', name: 'User', role: 'user', twoFactor: true }
-];
-
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('netflow_user')));
+  const [user, setUser] = useState(() => JSON.parse(localStorage.getItem('telecom_user')));
   const [loading, setLoading] = useState(true);
-  
-  // Store the active OTP code for the current login attempt (Simulation backend)
-  const [activeOtp, setActiveOtp] = useState(null);
 
-  useEffect(() => { setLoading(false); }, []);
-
-  const login = async (email, password) => {
-    await new Promise(r => setTimeout(r, 500)); // Fake delay
-    const u = USERS.find(u => u.email === email && u.password === password);
-    
-    if (!u) return { success: false, error: 'Identifiants incorrects' };
-    
-    if (u.twoFactor) {
-      // Génération aléatoire d'un OTP à 6 chiffres
-      const generatedOtp = Math.floor(100000 + Math.random() * 900000).toString();
-      setActiveOtp({ email: u.email, code: generatedOtp });
-      
-      // LOGIQUE SIMULEE D'ENVOI D'EMAIL :
-      console.log(`[SIMULATION EMAIL SERVER] -> Email envoyé à ${email}`);
-      console.log(`[SIMULATION EMAIL SERVER] -> Sujet : Votre code de connexion NetFlow`);
-      console.log(`[SIMULATION EMAIL SERVER] -> Contenu : Voici votre code OTP : ${generatedOtp}`);
-      
-      // On retourne le code uniquement pour l'afficher en alert/mock sur le frontend pour faciliter les tests du développeur.
-      return { requiresTwoFactor: true, simulatedOtp: generatedOtp };
+  useEffect(() => {
+    const token = tokenUtils.getToken();
+    if (!token) {
+      setUser(null);
     }
-    
-    localStorage.setItem('netflow_user', JSON.stringify(u));
-    setUser(u);
-    return { success: true };
+    setLoading(false);
+  }, []);
+
+  const login = async (username, password) => {
+    try {
+      const data = await authService.login(username, password);
+      
+      // Cas 1 : Le backend demande une double authentification
+      if (data && data.status === '2FA_REQUIRED') {
+        return { success: true, requires2fa: true, message: data.message };
+      }
+
+      // Cas 2 : Connexion directe (si le 2FA était désactivé, mais ici il est actif)
+      if (data && data.token) {
+        handleAuthSuccess(data);
+        return { success: true };
+      }
+      
+      return { success: false, error: 'Réponse invalide du serveur' };
+    } catch (error) {
+      console.error('Login error:', error);
+      const message = error.response?.data?.message || 'Identifiants incorrects ou serveur injoignable';
+      return { success: false, error: message };
+    }
   };
 
-  const verifyTwoFactor = async (email, code) => {
-    await new Promise(r => setTimeout(r, 500));
-    
-    if (!activeOtp || activeOtp.email !== email || activeOtp.code !== code) {
-      return { success: false, error: 'Code OTP invalide ou expiré.' };
-    }
-
-    const u = USERS.find(u => u.email === email);
-    if (u) {
-      localStorage.setItem('netflow_user', JSON.stringify(u));
-      setUser(u);
-      setActiveOtp(null); // Clear OTP after success
-      return { success: true };
-    }
-    
-    return { success: false, error: 'Utilisateur introuvable.' };
+  const handleAuthSuccess = (data) => {
+    tokenUtils.setToken(data.token);
+    const isAdmin = data.roles && data.roles.includes('ROLE_ADMIN');
+    const userData = { 
+        username: data.username, 
+        role: isAdmin ? 'admin' : 'operateur',
+        roles: data.roles 
+    };
+    localStorage.setItem('telecom_user', JSON.stringify(userData));
+    setUser(userData);
   };
 
-  const logout = () => { 
-    localStorage.removeItem('netflow_user'); 
-    setUser(null); 
-    setActiveOtp(null);
+  const logout = () => {
+    authService.logout();
+    setUser(null);
+  };
+
+  const verifyTwoFactor = async (username, code) => {
+    try {
+      const data = await authService.verifyOtp(username, code);
+      if (data && data.token) {
+        handleAuthSuccess(data);
+        return { success: true };
+      }
+      return { success: false, error: 'Code invalide' };
+    } catch (error) {
+      const message = error.response?.data?.message || 'Erreur lors de la validation du code';
+      return { success: false, error: message };
+    }
   };
 
   return (

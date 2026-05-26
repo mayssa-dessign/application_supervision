@@ -18,5 +18,16 @@ public class User {
     private String username;
     private String password;
     private String email;
+    private String fullName;
+    private String status; // ACTIVE, INACTIVE
+    private String department;
+    private java.time.LocalDateTime lastLogin;
     private Set<String> roles;
+
+    // Champs pour la double authentification (2FA)
+    private String otpCode;
+    private java.time.LocalDateTime otpExpires;
+
+    // Champ pour la réinitialisation de mot de passe
+    private String resetToken;
 }

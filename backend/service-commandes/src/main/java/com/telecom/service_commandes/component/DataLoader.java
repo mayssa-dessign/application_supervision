@@ -18,8 +18,9 @@ public class DataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        
-        System.out.println("✅ DataLoader : Utilisation des données réelles de MongoDB Compass (" + repository.count() + " commandes).");
+
+        System.out.println("✅ DataLoader : Utilisation des données réelles de MongoDB Compass (" + repository.count()
+                + " commandes).");
     }
 
 }

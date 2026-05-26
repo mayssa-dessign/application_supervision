@@ -19,13 +19,23 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     @Transactional
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        // On cherche par username OU par email
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new UsernameNotFoundException("User Not Found with username: " + username));
+                .or(() -> userRepository.findByEmail(username))
+                .orElseThrow(() -> new UsernameNotFoundException("Utilisateur non trouvé avec l'identifiant : " + username));
+
+        java.util.List<org.springframework.security.core.GrantedAuthority> authorities = new ArrayList<>();
+        if (user.getRoles() != null) {
+            for (String role : user.getRoles()) {
+                String roleName = role.startsWith("ROLE_") ? role : "ROLE_" + role;
+                authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(roleName));
+            }
+        }
 
         return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getUsername())
                 .password(user.getPassword())
-                .authorities(new ArrayList<>()) // Simplified for now, can add roles later
+                .authorities(authorities)
                 .build();
     }
 }

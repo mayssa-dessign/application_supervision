@@ -12,7 +12,17 @@ public class Commande {
     @Id
     private String id;
 
-    private LocalDateTime executionDate;
+    private String executionDate; // Changé de LocalDateTime à String pour supporter dd/MM/yyyy
+
+    // Champs à la racine (Support format plat MongoDB Compass)
+    private String status;
+    private String actionCode;
+    private String market;
+    private String requestId;
+    private String platformName;
+    private String description;
+    private String transactionId;
+
     private Request request;
     private Process process;
     private Timing timing;

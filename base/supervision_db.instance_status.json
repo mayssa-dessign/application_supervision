@@ -1,0 +1,68 @@
+[{
+  "_id": {
+    "$oid": "69c442574b64337fbdffb9c8"
+  },
+  "serviceName": "service-commandes",
+  "instanceUrl": "host.docker.internal:8081",
+  "status": "UP",
+  "cpuUsage": 0.2648403275758112,
+  "memoryUsage": 17825792,
+  "latency": {
+    "$numberLong": "24"
+  },
+  "lastChecked": {
+    "$date": "2026-05-08T18:16:48.469Z"
+  },
+  "_class": "com.telecom.service_supervision.model.InstanceStatus"
+},
+{
+  "_id": {
+    "$oid": "69c51a4f99c17e05b29f7ac4"
+  },
+  "serviceName": "service-supervision",
+  "instanceUrl": "host.docker.internal:8083",
+  "status": "UP",
+  "cpuUsage": 0.3194588723850247,
+  "memoryUsage": 36700160,
+  "latency": {
+    "$numberLong": "46"
+  },
+  "lastChecked": {
+    "$date": "2026-05-08T18:16:48.512Z"
+  },
+  "_class": "com.telecom.service_supervision.model.InstanceStatus"
+},
+{
+  "_id": {
+    "$oid": "69cfe199ca1c7257122efbaf"
+  },
+  "serviceName": "service-auth",
+  "instanceUrl": "host.docker.internal:8084",
+  "status": "UP",
+  "cpuUsage": 0.26684145456633823,
+  "memoryUsage": 17825792,
+  "latency": {
+    "$numberLong": "31"
+  },
+  "lastChecked": {
+    "$date": "2026-05-08T18:16:48.458Z"
+  },
+  "_class": "com.telecom.service_supervision.model.InstanceStatus"
+},
+{
+  "_id": {
+    "$oid": "69e232681665ff22a377c642"
+  },
+  "serviceName": "service-alertes",
+  "instanceUrl": "host.docker.internal:8085",
+  "status": "UP",
+  "cpuUsage": 0.3264749147979204,
+  "memoryUsage": 5242880,
+  "latency": {
+    "$numberLong": "26"
+  },
+  "lastChecked": {
+    "$date": "2026-05-08T18:16:48.485Z"
+  },
+  "_class": "com.telecom.service_supervision.model.InstanceStatus"
+}]

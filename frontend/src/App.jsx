@@ -8,11 +8,16 @@ import Orders from './pages/Orders';
 import Microservices from './pages/Microservices';
 import Alerts from './pages/Alerts';
 import AI from './pages/AI';
+import Monitoring from './pages/Monitoring';
 
 // Admin pages
 import Users from './pages/Users';
 import Settings from './pages/Settings';
 import Logs from './pages/Logs';
+
+// Auth pages
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 
 import Layout from './layouts/Layout';
 import './index.css';
@@ -38,8 +43,10 @@ function App() {
       <Router>
         <Routes>
 
-          {/* Public Route */}
+          {/* Public Routes */}
           <Route path="/login" element={<Login />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           {/* Protected Layout Route */}
           <Route
@@ -60,10 +67,11 @@ function App() {
             <Route path="microservices" element={<Microservices />} />
             <Route path="alerts" element={<Alerts />} />
             <Route path="ai" element={<AI />} />
+            <Route path="monitoring" element={<Monitoring />} />
+            <Route path="settings" element={<Settings />} />
 
             {/* Admin Only Pages */}
             <Route path="users" element={<AdminRoute><Users /></AdminRoute>} />
-            <Route path="settings" element={<AdminRoute><Settings /></AdminRoute>} />
             <Route path="logs" element={<AdminRoute><Logs /></AdminRoute>} />
 
           </Route>

@@ -1,0 +1,1631 @@
+[{
+  "_id": {
+    "$oid": "69d41058acba7ec8d3bc314d"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "Le service service-commandes est DOWN !",
+  "severite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-06T19:58:16.558Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-06T19:59:15.504Z"
+  },
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69d41058acba7ec8d3bc314e"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "Le service service-auth est DOWN !",
+  "severite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-06T19:58:16.860Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-06T19:59:15.541Z"
+  },
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69d428426cd9b7350b502995"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-06T21:40:18.474Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-06T21:40:46.139Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69d56a81d95cd3435aaf4f0b"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-07T20:35:13.814Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-09T18:21:10.122Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69d56a81d95cd3435aaf4f0c"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-07T20:35:13.920Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-09T18:21:10.371Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69d941e7ecb0f705b4a94503"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-10T18:31:03.848Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-10T18:31:33.853Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dd3631f9e25d3264807a9e"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-13T18:30:09.211Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-13T18:32:09.185Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dd3f19f9e25d3264807a9f"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-13T19:08:09.173Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-13T19:09:09.168Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dd4009f9e25d3264807aa0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-13T19:12:09.170Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-13T19:13:10.565Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dea674e016c3ebee0ef1f2"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-14T20:41:24.758Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-14T20:41:56.084Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dea9dae016c3ebee0ef1f3"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-14T20:55:54.059Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-14T20:58:54.025Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69df7919a3e3eeb9ab0ac9a8"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T11:40:08.984Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T11:41:08.795Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69df7919a3e3eeb9ab0ac9a9"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T11:40:09.054Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T11:40:39.064Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69df7ab7a3e3eeb9ab0ac9aa"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T11:47:03.378Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T11:47:39.391Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69df7abca3e3eeb9ab0ac9ab"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T11:47:08.814Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T11:47:39.288Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfaddfa3e3eeb9ab0ac9ac"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T15:25:19.265Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T15:25:38.780Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfaddfa3e3eeb9ab0ac9ad"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T15:25:19.552Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T15:25:38.730Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfbd88a3e3eeb9ab0ac9ae"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T16:32:08.729Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T16:34:08.677Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfe84ea3e3eeb9ab0ac9af"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T19:34:38.692Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T19:35:08.966Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfe93fa3e3eeb9ab0ac9b0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T19:38:38.994Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T19:40:08.661Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69dfeb01a3e3eeb9ab0ac9b1"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-15T19:46:08.851Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-15T19:47:08.753Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e0eb7fa4e3912a1c0a5549"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-16T14:00:31.496Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-16T14:01:01.452Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e0eb7fa4e3912a1c0a554a"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-16T14:00:31.614Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-16T14:01:01.538Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e114fba4e3912a1c0a554b"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-16T16:57:31.215Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-16T16:58:01.489Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e11c21a4e3912a1c0a554c"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-16T17:28:01.280Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-16T17:29:01.253Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e23271df8e5d3c07c53156"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T13:15:29.813Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T13:33:13.834Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e23e673e47bd58a6a9d294"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T14:06:31.289Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T14:07:01.620Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e262fca75d99d6ab0f9107"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T16:42:36.241Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T16:43:06.208Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e277f6a75d99d6ab0f9108"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T18:12:06.530Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T18:12:36.215Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e27ae4a75d99d6ab0f9109"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T18:24:36.210Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T18:25:06.198Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e29eea7234aae3cd33f2d7"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-17T20:58:18.691Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-17T20:58:48.422Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e76680cb2687e9d4a567b0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-21T11:58:56.238Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-21T11:59:26.026Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e7cda08f12ff6461b4e217"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-21T19:18:56.808Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-21T19:19:26.523Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e9f5c2c91055c7a94b5264"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-23T10:34:37.956Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-23T10:35:07.309Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e9f674c91055c7a94b5265"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-23T10:37:40.385Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-23T10:38:07.609Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e9f6eac91055c7a94b5266"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-23T10:39:37.586Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-23T10:42:37.379Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e9f707c91055c7a94b5267"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-23T10:40:07.810Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-23T10:43:07.493Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69e9f79ec91055c7a94b5268"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-23T10:42:38.276Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-23T10:43:37.487Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69eb80afd6d49f75e3bc83a0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-24T14:39:43.832Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-24T14:40:13.191Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69eb9742c403cd6337fad084"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-24T16:16:02.701Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-24T16:16:32.500Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69ed1cd671c3e4546b5cf9df"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-25T19:58:14.441Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-25T19:58:44.056Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69ee9a4650ad6fff6ad45693"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-04-26T23:05:40.249Z"
+  },
+  "dateResolution": {
+    "$date": "2026-04-26T23:05:44.066Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f488dcc885e002488e8c7d"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T11:05:00.374Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T11:06:27.870Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f488dcc885e002488e8c7e"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T11:05:00.498Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T11:06:27.927Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f4ea64c885e002488e8c7f"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T18:01:07.896Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T18:01:09.929Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f4ea65c885e002488e8c80"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T18:01:09.603Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T18:01:09.820Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f4ea65c885e002488e8c81"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T18:01:09.643Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T18:01:09.906Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f51502c885e002488e8c82"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-01T21:02:58.754Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-01T22:59:28.307Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f5e1840759df3a7420b7bf"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-02T11:35:30.133Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-02T11:35:59.376Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f621b90759df3a7420b7c0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-02T16:09:29.583Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T13:09:06.754Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f747e5ff0b9d0182bde61a"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T13:04:37.468Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T13:05:06.837Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7627eff0b9d0182bde61b"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T14:58:06.741Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:17:49.281Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7671dfe6cd616b1523385"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:17:49.176Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:20:18.901Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7671dfe6cd616b1523386"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:17:49.299Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:18:18.918Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f767d0fe6cd616b1523387"
+  },
+  "type": "SEUIL_ECHECS",
+  "serviceName": "service-commandes",
+  "message": "Attention : Le nombre d'échecs (3) a dépassé le seuil autorisé (3).",
+  "severite": "warning",
+  "priorite": "HAUTE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:20:48.975Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:49:50.299Z"
+  },
+  "nombreEchecs": 3,
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f76e24fe6cd616b1523388"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:47:48.852Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:49:49.830Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f76f32fe6cd616b1523389"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:52:18.858Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:52:48.821Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f77005fe6cd616b152338a"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T15:55:48.976Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T15:56:18.969Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f789ff9ffe535694df4b78"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T17:46:39.833Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T17:47:09.798Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f78b499ffe535694df4b79"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T17:52:09.767Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T17:52:39.782Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f78ba39ffe535694df4b7a"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T17:53:39.766Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T17:54:39.783Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f78cb19ffe535694df4b7b"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T17:58:09.759Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T17:59:47.748Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f78cb19ffe535694df4b7c"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T17:58:09.821Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T18:01:09.764Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f79265ed2f0705bb1cd9ca"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T18:22:29.547Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T18:22:59.519Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7957ca8a7cc6c98fb3d5f"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T18:35:40.319Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T18:45:11.864Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7957ca8a7cc6c98fb3d60"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T18:35:40.483Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T18:36:10.209Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7a34fa8a7cc6c98fb3d61"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T19:34:39.914Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T19:35:09.931Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7aff7a8a7cc6c98fb3d62"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T20:28:39.911Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T20:30:40.177Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7c678a8a7cc6c98fb3d63"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T22:04:40.162Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T22:05:10.082Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7c678a8a7cc6c98fb3d64"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-supervision",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-supervision est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T22:04:40.333Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T22:05:10.249Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f7c678a8a7cc6c98fb3d65"
+  },
+  "type": "SEUIL_ECHECS",
+  "serviceName": "service-commandes",
+  "message": "Attention : Le nombre d'échecs (3) a dépassé le seuil autorisé (3).",
+  "severite": "warning",
+  "priorite": "HAUTE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-03T22:04:40.540Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-03T22:08:39.934Z"
+  },
+  "nombreEchecs": 3,
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f9c8ec72c453d85d6b7fd2"
+  },
+  "type": "SEUIL_ECHECS",
+  "serviceName": "service-commandes",
+  "message": "Attention : Le nombre d'échecs (6) a dépassé le seuil autorisé (3).",
+  "severite": "warning",
+  "priorite": "HAUTE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-05T10:39:40.418Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T15:55:08.936Z"
+  },
+  "nombreEchecs": 6,
+  "seen": true,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f9c95e72c453d85d6b7fd3"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-05T10:41:34.860Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-05T10:42:04.847Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f9ca9e72c453d85d6b7fd4"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-05T10:46:54.835Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-05T10:47:35.051Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f9ca9e72c453d85d6b7fd5"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-05T10:46:54.920Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-05T10:47:35.183Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69f9cb0272c453d85d6b7fd6"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-05T10:48:34.495Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-05T10:50:34.465Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fbb0d6db4412ce0e97cb9b"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-06T21:21:24.763Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-06T21:22:07.858Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fc618188fc457f3b3be308"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-07T09:55:13.002Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-07T09:55:42.553Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fc62b882f70ea3a5dad1f1"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-07T10:00:24.542Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-07T10:00:54.249Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fded8d7e8a251cf41102d0"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-auth",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-auth est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T14:05:01.870Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T14:05:30.082Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fded8d7e8a251cf41102d1"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T14:05:01.983Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T14:05:30.194Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fdf5c07e8a251cf41102d2"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T14:40:00.071Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T14:58:00.012Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fe074b63c4f696b258682d"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-alertes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-alertes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T15:54:51.316Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T15:55:12.025Z"
+  },
+  "seen": true,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fe07a363c4f696b258682e"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T15:56:19.930Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T15:59:49.948Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fe087663c4f696b258682f"
+  },
+  "type": "SEUIL_ECHECS",
+  "serviceName": "service-commandes",
+  "message": "Attention : Le nombre d'échecs (6) a dépassé le seuil autorisé (3).",
+  "severite": "warning",
+  "priorite": "HAUTE",
+  "statut": "ACTIVE",
+  "dateCreation": {
+    "$date": "2026-05-08T15:59:50.247Z"
+  },
+  "nombreEchecs": 6,
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+},
+{
+  "_id": {
+    "$oid": "69fe08ed63c4f696b2586830"
+  },
+  "type": "SERVICE_DOWN",
+  "serviceName": "service-commandes",
+  "message": "⚠️ ALERTE CRITIQUE : Le service service-commandes est injoignable.",
+  "severite": "danger",
+  "priorite": "CRITIQUE",
+  "statut": "RESOLUE",
+  "dateCreation": {
+    "$date": "2026-05-08T16:01:49.933Z"
+  },
+  "dateResolution": {
+    "$date": "2026-05-08T16:15:49.955Z"
+  },
+  "seen": false,
+  "_class": "com.telecom.service_alertes.model.Alerte"
+}]

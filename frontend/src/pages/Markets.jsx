@@ -1,119 +1,184 @@
-import { useState } from 'react';
-import { Smartphone, Router, TrendingUp, TrendingDown, Users, Activity } from 'lucide-react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Legend } from 'recharts';
+import { useState, useEffect } from 'react';
+import { Smartphone, Laptop, TrendingUp, TrendingDown, Users, Activity, Loader, BarChart as BarIcon } from 'lucide-react';
+import {
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell
+} from 'recharts';
+import { ordersService } from '../services/ordersService';
 
 const Markets = () => {
-  // MOCK DATA: Format attendu du controleur Spring Boot (ex: /api/v1/markets/stats)
-  const [marketsData] = useState([
+  const [gsmStats, setGsmStats] = useState({ totalTotal: 0, succes: 0, echecs: 0, tauxSucces: 0 });
+  const [adslStats, setAdslStats] = useState({ totalTotal: 0, succes: 0, echecs: 0, tauxSucces: 0 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchMarketsData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const [gsm, adsl] = await Promise.all([
+          ordersService.getStatsByMarket('GSM').catch(() => null),
+          ordersService.getStatsByMarket('ADSL').catch(() => null)
+        ]);
+
+        if (gsm) setGsmStats(gsm);
+        if (adsl) setAdslStats(adsl);
+
+        if (!gsm && !adsl) {
+          setError("Service indisponible sur le port 8081.");
+        }
+      } catch (err) {
+        setError("Erreur de récupération.");
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchMarketsData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[400px] text-slate-900 dark:text-white">
+        <Loader className="w-8 h-8 animate-spin mb-4 text-blue-500" />
+        <p className="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-widest text-xs">Chargement des flux réels...</p>
+      </div>
+    );
+  }
+
+  const markets = [
     {
-      marketId: 'GSM',
-      name: 'Mobile (GSM)',
-      activeContracts: 145230,
-      dailyActivations: 1250,
-      dailySuspensions: 145,
-      successRate: 98.5,
-      trend: 'UP'
+      id: 'GSM',
+      name: 'Mobile',
+      stats: gsmStats,
+      color: 'blue',
+      icon: <Smartphone className="w-8 h-8 text-blue-400" />
     },
     {
-      marketId: 'ADSL',
-      name: 'Internet Fixe (ADSL/Fibre)',
-      activeContracts: 85400,
-      dailyActivations: 420,
-      dailySuspensions: 85,
-      successRate: 96.2,
-      trend: 'DOWN'
+      id: 'ADSL',
+      name: 'Fixe',
+      stats: adslStats,
+      color: 'purple',
+      icon: <Laptop className="w-8 h-8 text-purple-400" />
     }
-  ]);
+  ];
 
-  const [comparativeData] = useState([
-    { name: 'Activations', GSM: 1250, ADSL: 420 },
-    { name: 'Suspensions', GSM: 145, ADSL: 85 },
-    { name: 'Changement N°', GSM: 310, ADSL: 15 },
-    { name: 'Réactivations', GSM: 280, ADSL: 65 },
-  ]);
-
-  const getMarketIcon = (id) => {
-    return id === 'GSM' ? <Smartphone className="w-8 h-8 text-blue-400" /> : <Router className="w-8 h-8 text-purple-400" />;
+  // Calcul sécurisé des totaux et pourcentages pour éviter NaN
+  const getSafeStats = (s) => {
+    const total = s.totalTotal || (s.succes + s.echecs) || 0;
+    const rate = total > 0 ? ((s.succes / total) * 100).toFixed(1) : "0.0";
+    return { total, rate };
   };
 
   return (
-    <div className="space-y-6 h-full flex flex-col">
-      <div className="flex items-center gap-3">
-        <h1 className="text-2xl font-bold text-white flex items-center gap-2">
-          🌐 Supervision des Marchés
+    <div className="space-y-6 p-2 transition-colors duration-300">
+      <div className="flex justify-between items-center">
+        <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-3 uppercase tracking-tighter">
+          📊 Supervision des Marchés
         </h1>
+        {error && <span className="text-xs text-red-600 dark:text-red-400 bg-red-500/10 px-3 py-1 rounded-full border border-red-500/20">{error}</span>}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Market KPI Cards */}
-        {marketsData.map((market) => (
-          <div key={market.marketId} className="bg-white/10 backdrop-blur-md border border-white/20 hover:border-white/30 rounded-xl p-6 transition-all group relative overflow-hidden">
-            {/* Background Glow */}
-            <div className={`absolute -top-20 -right-20 w-40 h-40 blur-3xl rounded-full opacity-10 ${market.marketId === 'GSM' ? 'bg-blue-500' : 'bg-purple-500'}`}></div>
-            
-            <div className="flex justify-between items-start mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {markets.map((m) => (
+          <div key={m.id} className="bg-white dark:bg-slate-900/50 border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-black/10 dark:hover:border-white/20 transition-all relative overflow-hidden group shadow-2xl backdrop-blur-md">
+
+            <div className="flex justify-between items-start mb-8 relative z-10">
               <div className="flex items-center gap-4">
-                <div className={`p-3 rounded-xl bg-white/5 border border-white/10 group-hover:scale-110 transition-transform`}>
-                  {getMarketIcon(market.marketId)}
+                <div className="p-3 bg-black/5 dark:bg-white/5 rounded-xl border border-black/5 dark:border-white/10 group-hover:scale-110 transition-transform">
+                  {m.icon}
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-white">{market.name}</h2>
-                  <span className="text-sm font-semibold text-gray-400">ID: {market.marketId}</span>
+                  <h2 className="text-xl font-black text-slate-900 dark:text-white mb-1">{m.name}</h2>
+                  <div className="flex items-center gap-1 text-[10px] text-slate-500 uppercase font-bold tracking-widest">
+                    <Activity className="w-3 h-3 text-emerald-500" /> Données en direct
+                  </div>
                 </div>
               </div>
-              <div className={`flex items-center gap-1 font-bold ${market.trend === 'UP' ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {market.trend === 'UP' ? <TrendingUp className="w-5 h-5" /> : <TrendingDown className="w-5 h-5" />}
-                {market.trend === 'UP' ? '+4.2%' : '-1.5%'}
+              <div className={`flex items-center gap-1.5 font-bold ${Number(getSafeStats(m.stats).rate) > 85 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                {Number(getSafeStats(m.stats).rate) > 85 ? <TrendingUp className="w-5 h-5" /> : <TrendingDown className="w-5 h-5" />}
+                {getSafeStats(m.stats).rate}%
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 border border-white/5 rounded-lg p-4">
-                <div className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1 flex items-center gap-1">
-                  <Users className="w-3.5 h-3.5" /> Contrats Actifs
-                </div>
-                <div className="text-2xl font-bold text-white">{market.activeContracts.toLocaleString('fr-FR')}</div>
+            <div className="grid grid-cols-2 gap-4 relative z-10">
+              <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl p-4">
+                <p className="text-slate-500 text-[10px] uppercase font-bold mb-1">Total</p>
+                <p className="text-2xl font-black text-slate-900 dark:text-white">{getSafeStats(m.stats).total.toLocaleString()}</p>
               </div>
-              <div className="bg-white/5 border border-white/5 rounded-lg p-4">
-                <div className="text-gray-400 text-xs font-semibold uppercase tracking-wider mb-1 flex items-center gap-1">
-                  <Activity className="w-3.5 h-3.5" /> Taux de Succès
-                </div>
-                <div className="text-2xl font-bold text-white">{market.successRate}%</div>
+              <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl p-4">
+                <p className="text-emerald-600 dark:text-emerald-400 text-[10px] uppercase font-bold mb-1">Succès</p>
+                <p className="text-2xl font-black text-slate-900 dark:text-white">{(m.stats.succes || 0).toLocaleString()}</p>
               </div>
-              <div className="bg-white/5 border border-white/5 rounded-lg p-4">
-                <div className="text-emerald-400/80 text-xs font-semibold uppercase tracking-wider mb-1">Activations Jour</div>
-                <div className="text-xl font-bold text-white">+{market.dailyActivations}</div>
+              <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl p-4">
+                <p className="text-rose-600 dark:text-rose-400 text-[10px] uppercase font-bold mb-1">Échecs</p>
+                <p className="text-2xl font-black text-slate-900 dark:text-white">{(m.stats.echecs || 0).toLocaleString()}</p>
               </div>
-              <div className="bg-white/5 border border-white/5 rounded-lg p-4">
-                <div className="text-rose-400/80 text-xs font-semibold uppercase tracking-wider mb-1">Suspensions Jour</div>
-                <div className="text-xl font-bold text-white">{market.dailySuspensions}</div>
+              <div className="bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-xl p-4">
+                <p className="text-blue-600 dark:text-blue-400 text-[10px] uppercase font-bold mb-1">Type</p>
+                <p className="text-2xl font-black text-slate-900 dark:text-white">{m.id}</p>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Comparative Chart */}
-      <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-6 flex-1 min-h-[400px]">
-        <h3 className="text-lg font-semibold text-white mb-6">📊 Comparatif des Actions Contractuelles (GSM vs ADSL)</h3>
-        <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={comparativeData} margin={{ top: 5, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-              <XAxis dataKey="name" stroke="#94a3b8" />
-              <YAxis stroke="#94a3b8" />
-              <RechartsTooltip 
-                contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', color: '#fff', borderRadius: '8px' }}
-                cursor={{ fill: 'rgba(255,255,255,0.05)' }}
-              />
-              <Legend wrapperStyle={{ paddingTop: '20px' }} />
-              <Bar dataKey="GSM" name="Marché Mobile (GSM)" fill="#3b82f6" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="ADSL" name="Marché Fixe (ADSL)" fill="#a855f7" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
+      <div className="grid grid-cols-1 lg:grid-cols-1 gap-8">
+        <div className="bg-white dark:bg-slate-900/50 border border-black/5 dark:border-white/10 rounded-2xl p-8 shadow-2xl backdrop-blur-md">
+          <div className="flex items-center gap-3 mb-8">
+            <BarIcon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            <h3 className="text-xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">Comparaison Performance Marchés</h3>
+          </div>
+          
+          <div className="h-[400px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={[
+                  { name: 'GSM (Mobile)', succès: gsmStats.succes, échecs: gsmStats.echecs },
+                  { name: 'ADSL (Fixe)', succès: adslStats.succes, échecs: adslStats.echecs },
+                ]}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke={document.documentElement.classList.contains('dark') ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'} vertical={false} />
+                <XAxis 
+                  dataKey="name" 
+                  stroke="#64748b" 
+                  fontSize={12} 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
+                <YAxis 
+                  stroke="#64748b" 
+                  fontSize={12} 
+                  tickLine={false} 
+                  axisLine={false} 
+                />
+                 <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: document.documentElement.classList.contains('dark') ? '#0f172a' : '#ffffff', 
+                    borderRadius: '16px', 
+                    border: document.documentElement.classList.contains('dark') ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.05)', 
+                    color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a',
+                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)'
+                  }}
+                  itemStyle={{ fontSize: '12px', fontWeight: 'bold', color: document.documentElement.classList.contains('dark') ? '#f8fafc' : '#0f172a' }}
+                />
+                <Legend 
+                  wrapperStyle={{ paddingTop: '20px' }}
+                  formatter={(value) => <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">{value}</span>}
+                />
+                <Bar dataKey="succès" fill="#3b82f6" radius={[4, 4, 0, 0]} barSize={60} />
+                <Bar dataKey="échecs" fill="#f43f5e" radius={[4, 4, 0, 0]} barSize={60} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
 
+      <div className="bg-white/50 dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-2xl p-8 text-center border-dashed backdrop-blur-sm">
+        <p className="text-slate-500 text-sm italic font-medium uppercase tracking-widest text-[10px]">
+          Analyse de performance métier consolidée • Port 8081
+        </p>
+      </div>
     </div>
   );
 };
